@@ -336,10 +336,7 @@ func runLint(cmd *cobra.Command, fullsendDir, forgeFlag, only string, strict, of
 			emitter.failure(agentName, lintCodeHarnessFailed, wrapped)
 			continue
 		}
-		agentOpts := composeOpts
-		if len(fetchDeps) > 0 && fetchDeps[0].URL != "" {
-			agentOpts.SourceURL = fetchDeps[0].URL
-		}
+		agentOpts := agentComposeOpts(composeOpts, fetchDeps)
 		agentOpts.Blocks = config.HarnessBlocksFor(entries, agentName)
 		agentOpts.Agent = agentName
 		h, _, err := harness.LoadWithBase(cmd.Context(), harnessPath, agentOpts)

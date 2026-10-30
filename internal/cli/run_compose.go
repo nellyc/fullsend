@@ -107,8 +107,8 @@ func composeRunHarness(ctx context.Context, in runHarnessInput, printer *ui.Prin
 	// If the agent was fetched from a URL, forward the source URL so
 	// LoadWithBase can resolve relative resources even without a base:
 	// field (ADR-0045 resource resolution for config-registered agents).
+	composeOpts = agentComposeOpts(composeOpts, fetchDeps)
 	if len(fetchDeps) > 0 && fetchDeps[0].URL != "" {
-		composeOpts.SourceURL = fetchDeps[0].URL
 		useAgentsRepoHostFetch(&composeOpts, fallbackForgeClient)
 	}
 

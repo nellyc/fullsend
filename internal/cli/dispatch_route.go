@@ -267,8 +267,8 @@ func routeBuiltinAgent(ctx context.Context, o routeOpts) (routeDecision, error) 
 	harnessUnavailable := false
 	if path, deps, err := resolveAgentSource(ctx, absConfigDir, o.agent, forgeClient, cfg, composeOpts, printer); err == nil {
 		d.Harness = routeHarnessLabel(cfg, o.agent, deps)
+		composeOpts = agentComposeOpts(composeOpts, deps)
 		if len(deps) > 0 && deps[0].URL != "" {
-			composeOpts.SourceURL = deps[0].URL
 			// Same as runAgent: a harness resolved from the agents repo on
 			// the configured host reads its relative companion files and
 			// directory resources through that host's API, or composition
